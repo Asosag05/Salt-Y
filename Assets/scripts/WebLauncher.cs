@@ -45,7 +45,9 @@ public class WebLauncher : MonoBehaviour
         if (distanceJoint != null)
         {
             distanceJoint.enabled = false;
+            distanceJoint.autoConfigureConnectedAnchor = false;
             distanceJoint.autoConfigureDistance = false;
+            distanceJoint.connectedBody = null;
             distanceJoint.maxDistanceOnly = true; 
         }
         scriptMovimiento = GetComponent<movimiento>();
@@ -261,6 +263,8 @@ public class WebLauncher : MonoBehaviour
     {
        if (distanceJoint != null)
         {
+            distanceJoint.autoConfigureConnectedAnchor = false;
+            distanceJoint.connectedBody = null;
             distanceJoint.connectedAnchor = puntoDeAnclaje;
             distanceJoint.distance = Vector2.Distance(transform.position, puntoDeAnclaje);
             distanceJoint.enabled = true;
@@ -268,7 +272,6 @@ public class WebLauncher : MonoBehaviour
             distanceJoint.distance = Vector2.Distance(transform.position, puntoDeAnclaje);
 
             distanceJoint.maxDistanceOnly = true;
-            distanceJoint.enabled = true;
         }
     }
 
