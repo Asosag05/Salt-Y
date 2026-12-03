@@ -12,6 +12,12 @@ public class movimiento : MonoBehaviour
     [SerializeField] float coyoteTime = 0.15f;
     [SerializeField] float jumpBufferTime = 0.15f;
 
+    [SerializeField] float apexThreshold = 2.5f;
+    [SerializeField] float apexGravityMultiplier = 0.45f;
+    [SerializeField] float fallGravityMultiplier = 1.6f;
+    [SerializeField] float apexAirControlBoost = 1.5f;
+    [SerializeField] float maxFallSpeed = 20f;
+
     [SerializeField] float swingForce = 30f;
     [SerializeField] float maxSwingSpeed = 15f;
 
@@ -122,6 +128,25 @@ public class movimiento : MonoBehaviour
         }
 
         bool isSwinging = distanceJoint != null && distanceJoint.enabled;
+        bool grounded = IsGrounded();
+        bool enApex = !grounded && !isSwinging && Mathf.Abs(rb.linearVelocity.y) < apexThreshold;
+
+        if (isSwinging || grounded)
+        {
+            rb.gravityScale = originalGravity;
+        }
+        else if (enApex)
+        {
+            rb.gravityScale = originalGravity * apexGravityMultiplier;
+        }
+        else if (rb.linearVelocity.y < 0f)
+        {
+            rb.gravityScale = originalGravity * fallGravityMultiplier;
+        }
+        else
+        {
+            rb.gravityScale = originalGravity;
+        }
 
         if (isSwinging)
         {
@@ -137,9 +162,14 @@ public class movimiento : MonoBehaviour
             float speedDifference = targetSpeed - rb.linearVelocity.x;
             float accelRate = (Mathf.Abs(targetSpeed) > 0.01f) ? groundAcceleration : groundDeceleration;
 
-            if (!IsGrounded()) 
+            if (!grounded) 
             {
                 accelRate *= airControlMultiplier;
+
+                if (enApex)
+                {
+                    accelRate *= apexAirControlBoost;
+                }
                 
                 if (Mathf.Abs(rb.linearVelocity.x) > maxSpeed)
                 {
@@ -161,6 +191,11 @@ public class movimiento : MonoBehaviour
             
             jumpBufferCounter = 0f;
             coyoteCounter = 0f;
+        }
+
+        if (!isSwinging && rb.linearVelocity.y < -maxFallSpeed)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, -maxFallSpeed);
         }
     }
 

@@ -50,6 +50,7 @@ public class WebLauncher : MonoBehaviour
             distanceJoint.autoConfigureConnectedAnchor = false;
             distanceJoint.autoConfigureDistance = false;
             distanceJoint.connectedBody = null;
+            distanceJoint.anchor = Vector2.zero;
             distanceJoint.maxDistanceOnly = true; 
         }
         scriptMovimiento = GetComponent<movimiento>();
@@ -260,15 +261,18 @@ public class WebLauncher : MonoBehaviour
         }
     }
 
-    //Activador de las físicas de la telaraña.
+    //Activador de las fisicas de la telarana.
     private void ConectarFisicas()
     {
        if (distanceJoint != null)
         {
             distanceJoint.autoConfigureConnectedAnchor = false;
+            distanceJoint.autoConfigureDistance = false;
             distanceJoint.connectedBody = null;
+            distanceJoint.anchor = Vector2.zero;
             distanceJoint.connectedAnchor = puntoDeAnclaje;
             distanceJoint.distance = Vector2.Distance(transform.position, puntoDeAnclaje);
+            distanceJoint.maxDistanceOnly = true;
             distanceJoint.enabled = true;
            
             distanceJoint.distance = Vector2.Distance(transform.position, puntoDeAnclaje);
