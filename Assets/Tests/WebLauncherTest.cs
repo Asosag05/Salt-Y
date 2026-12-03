@@ -92,4 +92,47 @@ public class WebLauncherTest
 
         Object.Destroy(noAdherible);
     }
+
+    // QA06: Mantener/Soltar W/S mientras cuelga en telaraña desplaza el objeto arriba o abajo
+    [UnityTest]
+    public IEnumerator QA06_Telarana_MantenerWS_DesplazaArribaAbajo()
+    {
+        // Creamos un techo enganchable encima del jugador
+        GameObject techo = new GameObject("TechoEnganchable");
+        techo.transform.position = new Vector3(0f, 5f, 0f);
+        BoxCollider2D techoCollider = techo.AddComponent<BoxCollider2D>();
+        techoCollider.size = new Vector2(2f, 2f);
+        techo.layer = LayerMask.NameToLayer("Enganchable");
+
+        // Disparamos hacia arriba y esperamos a que la telaraña se conecte
+        launcherScript.testMousePosition = new Vector2(0f, 5f);
+        launcherScript.IntentarEnganche();
+        yield return new WaitForSeconds(0.5f);
+
+        Assert.IsTrue(distanceJoint.enabled, "La telaraña no se enganchó al techo antes de probar W/S.");
+
+        // Mantener W
+        float posicionYInicial = player.transform.position.y;
+        float distanciaInicial = distanceJoint.distance;
+
+        launcherScript.testClimbUpInput = true;
+        yield return new WaitForSeconds(0.4f);
+        launcherScript.testClimbUpInput = false;
+
+        float posicionYTrasSubir = player.transform.position.y;
+        float distanciaTrasSubir = distanceJoint.distance;
+
+        Assert.Less(distanciaTrasSubir, distanciaInicial, "La longitud de la cuerda no se redujo al mantener W.");
+        Assert.Greater(posicionYTrasSubir, posicionYInicial, "El jugador no se desplazó hacia arriba al mantener W.");
+
+        // Mantener S
+        launcherScript.testClimbDownInput = true;
+        yield return new WaitForSeconds(0.4f);
+        launcherScript.testClimbDownInput = false;
+
+        Assert.Greater(distanceJoint.distance, distanciaTrasSubir, "La longitud de la cuerda no aumentó al mantener S.");
+        Assert.Less(player.transform.position.y, posicionYTrasSubir, "El jugador no se desplazó hacia abajo al mantener S.");
+
+        Object.Destroy(techo);
+    }
 }

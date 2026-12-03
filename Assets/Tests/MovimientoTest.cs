@@ -124,9 +124,9 @@ public class MovimientoTest
         Assert.Greater(rb.linearVelocity.x, 0.5f, "El jugador no acumuló inercia al balancearse en la telaraña.");
     }
 
-    // QA06: Verificar que Dirección + Clic Derecho ejecuta el dash y anula la gravedad
+    // QA07: Verificar que Dirección + Clic Derecho ejecuta el dash y anula la gravedad
     [UnityTest]
-    public IEnumerator QA06_Dash_DireccionYClickDerecho_ImpulsaJugador()
+    public IEnumerator QA07_Dash_DireccionYClickDerecho_ImpulsaJugador()
     {
         player.transform.position = new Vector3(0, -1f, 0);
         yield return new WaitForSeconds(0.1f);
@@ -142,9 +142,9 @@ public class MovimientoTest
         Assert.AreEqual(0f, rb.gravityScale, "La gravedad no se anuló durante la ejecución del dash.");
     }
 
-    // QA07: Verificar que el dash no se puede activar mientras el jugador está enganchado
+    // QA08: Verificar que el dash no se puede activar mientras el jugador está enganchado
     [UnityTest]
-    public IEnumerator QA07_Dash_EnganchadoATelarana_BloqueaDash()
+    public IEnumerator QA08_Dash_EnganchadoATelarana_BloqueaDash()
     {
         // Suspendemos al jugador en el aire y activamos el enganche
         player.transform.position = new Vector3(0, 0, 0);
@@ -163,9 +163,9 @@ public class MovimientoTest
         Assert.Less(rb.linearVelocity.x, 5f, "El jugador ejecutó un dash estando enganchado a la telaraña.");
     }
 
-    // QA08: Verificar que solo se puede hacer 1 dash en el aire hasta tocar el suelo
+    // QA09: Verificar que solo se puede hacer 1 dash en el aire hasta tocar el suelo
     [UnityTest]
-    public IEnumerator QA08_Dash_EnElAire_SoloPermiteUnUso()
+    public IEnumerator QA09_Dash_EnElAire_SoloPermiteUnUso()
     {
         // Elevamos al jugador muy alto y anulamos gravedad base para probar dos dashes seguidos en el aire
         player.transform.position = new Vector3(0, 1000f, 0);

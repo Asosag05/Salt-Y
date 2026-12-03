@@ -38,6 +38,8 @@ public class WebLauncher : MonoBehaviour
     // Variables para los tests
     public bool testMode = false;
     public Vector2 testMousePosition = new Vector2(0,0);
+    public bool testClimbUpInput = false;
+    public bool testClimbDownInput = false;
 
     void Awake()
     {
@@ -88,7 +90,7 @@ public class WebLauncher : MonoBehaviour
     {
         bool cuerdaModificada = false;
 
-        if (Input.GetKey(KeyCode.W))
+        if (testClimbUpInput || Input.GetKey(KeyCode.W))
         {
             float nuevaDistancia = Mathf.Max(distanciaMinima, distanceJoint.distance - velocidadRecoger * Time.deltaTime);
             if (!Mathf.Approximately(nuevaDistancia, distanceJoint.distance))
@@ -97,7 +99,7 @@ public class WebLauncher : MonoBehaviour
                 cuerdaModificada = true;
             }
         }
-        else if (Input.GetKey(KeyCode.S))
+        else if (testClimbDownInput || Input.GetKey(KeyCode.S))
         {
             if (distanceJoint.distance < longitudMaximaCuerda)
             {
