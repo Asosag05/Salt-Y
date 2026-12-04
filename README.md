@@ -11,7 +11,7 @@ Controles:
 [W] / [Espacio] -> Salto
 Botón derecho del ratón -> Dash
 
-Mantener click izquierdo sobre superficies específicas para lanzar telarañas.
+Mantener click izquierdo sobre superficies específicas (Bloques Blancos) para lanzar telarañas.
 Una vez desplegada la telaraña:
 [A] -> Balanceo hacia izquierda
 [D] -> Balanceo hacia derecha
