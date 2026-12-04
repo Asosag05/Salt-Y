@@ -70,35 +70,42 @@ public class MovimientoTest
     [UnityTest]
     public IEnumerator QA02_Salto_CortarSalto_ReduceAlturaMaxima()
     {
-        // Salto alto
+        // Colocamos al jugador directamente sobre el suelo
+        player.transform.position = new Vector3(0, -1f, 0);
+        rb.linearVelocity = Vector2.zero;
+        yield return new WaitForFixedUpdate();
+
+        // Salto alto (sin soltar el botón)
         movimientoScript.testJumpInputDown = true;
-        yield return new WaitForFixedUpdate(); // Frame 1: Recibe input
+        yield return null;
         movimientoScript.testJumpInputDown = false;
-        
-        yield return new WaitForSeconds(0.4f); //Esperamos a que llegue a la altura máxima
-        float maxJump = player.transform.position.y; //Guardamos esa altura
-        
-        // Reseteamos el jugador al suelo para el siguiente salto
-        player.transform.position = new Vector3(0,0,0);
-        rb.linearVelocity = new Vector2(0,0);
-        yield return new WaitForSeconds(0.2f); // Dejar que se estabilice en el suelo
+        yield return new WaitForFixedUpdate();
+
+        yield return new WaitForSeconds(0.25f); // Altura alcanzada sin cortar el salto
+        float maxJump = player.transform.position.y;
+
+        // Reseteamos al jugador sobre el suelo para el segundo salto
+        player.transform.position = new Vector3(0, -1f, 0);
+        rb.linearVelocity = Vector2.zero;
+        yield return new WaitForFixedUpdate();
 
         // Salto corto
-        movimientoScript.testJumpInputDown = true; //Apretamos boton
-        yield return new WaitForFixedUpdate();
+        movimientoScript.testJumpInputDown = true;
+        yield return null;
         movimientoScript.testJumpInputDown = false;
-        
-        yield return new WaitForSeconds(0.1f);  //Esperamos poco tiempo
-        movimientoScript.testJumpInputUp = true; //Soltamos boton
         yield return new WaitForFixedUpdate();
+
+        yield return new WaitForSeconds(0.05f); // Cortamos el salto pronto
+        movimientoScript.testJumpInputUp = true;
+        yield return null;
         movimientoScript.testJumpInputUp = false;
 
-        // Esperamos el mismo tiempo total
-        yield return new WaitForSeconds(0.3f);
+        // Esperamos el resto del tiempo hasta igualar los 0.25s totales
+        yield return new WaitForSeconds(0.20f);
         float notMaxJump = player.transform.position.y;
 
-        // Assert: El salto donde soltamos el botón debe ser considerablemente más bajo
-        Assert.Less(notMaxJump, maxJump, "El multiplicador de corte de salto no funcionó. El salto no fue más bajo al soltar el botón de salto antes de alcanzar la altura máxima.");
+        // Assert: El salto cortado debe quedar claramente por debajo del salto completo
+        Assert.Less(notMaxJump, maxJump, "El multiplicador de corte de salto no funcionó. El salto no fue más bajo al soltar el botón antes de alcanzar la altura máxima.");
     }
 
     //QA04: Test para verificar que el jugador acumula inercia al balancearse en la telaraña
