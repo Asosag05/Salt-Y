@@ -22,6 +22,7 @@ public class movimiento : MonoBehaviour
     [SerializeField] float maxSwingSpeed = 15f;
 
 
+    public bool dashUnlocked = true;
     [SerializeField] float dashSpeed = 18f;
     [SerializeField] float dashDuration = 0.15f;
     [SerializeField] float dashCooldown = 0.8f;
@@ -100,7 +101,7 @@ public class movimiento : MonoBehaviour
         }
 
         // Si estamos balanceándonos, 'W' es solo para enrollar la cuerda, no para saltar
-        bool jumpPressed = testJumpInputDown || Input.GetButtonDown("Jump") || (!isSwinging && Input.GetKeyDown(KeyCode.W));
+        bool jumpPressed = testJumpInputDown || Input.GetButtonDown("Jump") || (!isSwinging && (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)));
 
         if (jumpPressed)
         {
@@ -111,7 +112,7 @@ public class movimiento : MonoBehaviour
             jumpBufferCounter -= Time.deltaTime;
         }
 
-        bool jumpReleased = testJumpInputUp || Input.GetButtonUp("Jump") || (!isSwinging && Input.GetKeyUp(KeyCode.W));
+        bool jumpReleased = testJumpInputUp || Input.GetButtonUp("Jump") || (!isSwinging && (Input.GetKeyUp(KeyCode.W) || Input.GetKeyUp(KeyCode.UpArrow)));
         if (jumpReleased && rb.linearVelocity.y > 0f)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpCutMultiplier);
@@ -202,7 +203,7 @@ public class movimiento : MonoBehaviour
 
     private void DetectarDash(bool isSwinging, bool grounded)
     {
-       if (isSwinging) return;
+       if (!dashUnlocked ||isSwinging) return;
 
         bool dashInput = testDashInputDown || Input.GetMouseButtonDown(1);
         if (!dashInput) return;

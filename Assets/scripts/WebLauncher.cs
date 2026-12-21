@@ -3,6 +3,7 @@ using UnityEngine;
 public class WebLauncher : MonoBehaviour
 {
 
+    public bool telaranaDesbloqueada = true;
     public SpiderWeb telarana;
     public float distanciaMax = 15f;
     public LayerMask capasEnganchables;
@@ -35,6 +36,10 @@ public class WebLauncher : MonoBehaviour
     private LineRenderer mira;
     private const int SegmentosMira = 24;
 
+    [SerializeField] private float margenCorteObstaculo = 0.35f;
+    [SerializeField] private float tiempoGraciaCorte = 0.15f;
+    private float contadorObstruccion = 0f;
+    
     // Variables para los tests
     public bool testMode = false;
     public Vector2 testMousePosition = new Vector2(0,0);
@@ -68,12 +73,22 @@ public class WebLauncher : MonoBehaviour
             Vector2 posicionActual = transform.position;
             Vector2 direccionAlAnclaje = puntoDeAnclaje - posicionActual;
             float distancia = direccionAlAnclaje.magnitude;
-            RaycastHit2D hitObstaculo = Physics2D.Raycast(posicionActual, direccionAlAnclaje.normalized, distancia - 0.2f, capasEnganchables | capasObstaculos);
-            if (hitObstaculo.collider != null){
-                SoltarEnganche();
+            float distanciaRaycast = distancia - margenCorteObstaculo;
+            bool hayObstaculo = false;
+            if (distanciaRaycast > 0.05f){
+                RaycastHit2D hitObstaculo = Physics2D.Raycast(posicionActual, direccionAlAnclaje.normalized, distanciaRaycast, capasObstaculos);
+                hayObstaculo = hitObstaculo.collider != null;
             }
-            else
-            {
+
+            if (hayObstaculo){
+                contadorObstruccion += Time.deltaTime;
+                if (contadorObstruccion >= tiempoGraciaCorte){
+                    SoltarEnganche();
+                    contadorObstruccion = 0f;
+                }
+            }
+            else{
+                contadorObstruccion = 0f;
                 GestionarLongitudCuerda();
             }
         }
@@ -91,7 +106,7 @@ public class WebLauncher : MonoBehaviour
     {
         bool cuerdaModificada = false;
 
-        if (testClimbUpInput || Input.GetKey(KeyCode.W))
+        if (testClimbUpInput || Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
         {
             float nuevaDistancia = Mathf.Max(distanciaMinima, distanceJoint.distance - velocidadRecoger * Time.deltaTime);
             if (!Mathf.Approximately(nuevaDistancia, distanceJoint.distance))
@@ -100,7 +115,7 @@ public class WebLauncher : MonoBehaviour
                 cuerdaModificada = true;
             }
         }
-        else if (testClimbDownInput || Input.GetKey(KeyCode.S))
+        else if (testClimbDownInput || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
         {
             if (distanceJoint.distance < longitudMaximaCuerda)
             {
@@ -212,7 +227,7 @@ public class WebLauncher : MonoBehaviour
 
     private void ActualizarIndicador()
     {
-        bool visible = mostrarIndicador && !enganchado;
+        bool visible = telaranaDesbloqueada && mostrarIndicador && !enganchado;
         mira.enabled = visible;
         if (!visible){
             return;
@@ -246,7 +261,7 @@ public class WebLauncher : MonoBehaviour
 
     public void IntentarEnganche()
     {
-        if (!puedeDisparar){
+        if (!telaranaDesbloqueada || !puedeDisparar){
             return;
         }
 
@@ -284,6 +299,7 @@ public class WebLauncher : MonoBehaviour
     private void SoltarEnganche()
     {
         enganchado = false;
+        contadorObstruccion = 0f;
         telarana.Cortar();
         if (distanceJoint != null){
             distanceJoint.enabled = false;
