@@ -356,6 +356,100 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &272698683
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 272698684}
+  - component: {fileID: 272698686}
+  - component: {fileID: 272698685}
+  m_Layer: 6
+  m_Name: Audio_Player
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &272698684
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 272698683}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1405878977}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &272698685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 272698683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8b21cbb2cfacb5419a3b4904687ebbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GameAssemblyDefinition::PlayerAudioBridge
+  jugadorMovimiento: {fileID: 1405878973}
+  grupoMovimiento: {fileID: -2706373378526130163, guid: 1d92be88a6f601e45831bf88f2009933, type: 2}
+  clipsSalto: []
+  volumenSalto: 0.75
+  rangoPitchSalto: {x: 0.95, y: 1.05}
+  clipAterrizaje: {fileID: 0}
+  velocidadCaidaMaxima: 20
+  umbralMinimoImpacto: 2
+  curvaVolumenAterrizaje:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.28
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1.0125122
+      value: 1.0068588
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  rangoPitchAterrizajeSuave: {x: 1.02, y: 1.12}
+  rangoPitchAterrizajeFuerte: {x: 0.84, y: 0.94}
+  cooldownAterrizaje: 0.08
+--- !u!114 &272698686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 272698683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6917cf45a018494ebc9fde4dcb7a40f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GameAssemblyDefinition::SfxPlayer
+  tamanoPool: 10
+  grupoPorDefecto: {fileID: -2706373378526130163, guid: 1d92be88a6f601e45831bf88f2009933, type: 2}
 --- !u!1 &281457298
 GameObject:
   m_ObjectHideFlags: 0
@@ -96188,7 +96282,8 @@ Transform:
   m_LocalPosition: {x: -124.92, y: 2.03, z: 0}
   m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 272698684}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1405878978
@@ -96262,7 +96357,7 @@ GameObject:
   - component: {fileID: 1412190954}
   - component: {fileID: 1412190953}
   m_Layer: 2
-  m_Name: Trigger_DesloqueaDash
+  m_Name: Trigger_DesbloqueaDash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -96375,6 +96470,7 @@ MonoBehaviour:
   calma: {fileID: 8300000, guid: 40fab4e7227f8e64682acd1b3a27aacc, type: 3}
   drop: {fileID: 8300000, guid: 6b09ab7ed7bedbc4da8df9abce4c8ff5, type: 3}
   final: {fileID: 8300000, guid: 8c12c577d2de9b24682f6b46ceddcf97, type: 3}
+  grupoMusica: {fileID: -4361540115100831295, guid: 1d92be88a6f601e45831bf88f2009933, type: 2}
 --- !u!61 &1545152623
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class movimiento : MonoBehaviour
 {
@@ -42,7 +43,11 @@ public class movimiento : MonoBehaviour
     private float dashDirection;
     private float originalGravity;
     private bool canAirDash = true;
+    public event Action AlSaltar;
+    public event Action<float> AlAterrizar;
 
+    private bool estabaEnSuelo = true;
+    private float velocidadVerticalPrevia;
 
     //Variables para los tests
     public float testHorizontalInput = 0f;
@@ -125,6 +130,8 @@ public class movimiento : MonoBehaviour
         if (isDashing)
         {
             rb.linearVelocity = new Vector2(dashDirection * dashSpeed, 0f);
+            estabaEnSuelo = IsGrounded();
+            velocidadVerticalPrevia = 0f;
             return;
         }
 
@@ -132,6 +139,12 @@ public class movimiento : MonoBehaviour
         bool grounded = IsGrounded();
         bool enApex = !grounded && !isSwinging && Mathf.Abs(rb.linearVelocity.y) < apexThreshold;
 
+        if (!estabaEnSuelo && grounded && velocidadVerticalPrevia < 0f)
+        {
+            if (AlAterrizar != null){
+            AlAterrizar.Invoke(-velocidadVerticalPrevia);
+            }
+        }
         if (isSwinging || grounded)
         {
             rb.gravityScale = originalGravity;
@@ -184,6 +197,7 @@ public class movimiento : MonoBehaviour
             rb.AddForce(speedDifference * accelRate * Vector2.right, ForceMode2D.Force);
         }
 
+        bool saltoEsteTick = false;
         if (jumpBufferCounter > 0f && coyoteCounter > 0f)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
@@ -192,12 +206,18 @@ public class movimiento : MonoBehaviour
             
             jumpBufferCounter = 0f;
             coyoteCounter = 0f;
+            saltoEsteTick = true;
+            if (AlSaltar != null){
+                AlSaltar.Invoke();
+                }
+
         }
 
-        if (!isSwinging && rb.linearVelocity.y < -maxFallSpeed)
-        {
+        if (!isSwinging && rb.linearVelocity.y < -maxFallSpeed){
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, -maxFallSpeed);
         }
+        estabaEnSuelo = grounded;
+        velocidadVerticalPrevia = (grounded || saltoEsteTick) ? 0f : rb.linearVelocity.y;
     }
 
 

@@ -1,11 +1,13 @@
 using UnityEngine;
-
+using UnityEngine.Audio;
 
 public class MusicaNivel : MonoBehaviour
 {
     public AudioClip calma;   // seccion1_calma
     public AudioClip drop;    // seccion2_drop
     public AudioClip final;   // seccion3_final
+
+    [SerializeField] private AudioMixerGroup grupoMusica;
 
     const double Compas = 4 * 60.0 / 148;
 
@@ -31,6 +33,10 @@ public class MusicaNivel : MonoBehaviour
         fuente.clip = clip;
         fuente.loop = true;
         fuente.playOnAwake = false;
+        if (grupoMusica != null)
+        {
+            fuente.outputAudioMixerGroup = grupoMusica;
+        }
         return fuente;
     }
 
