@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class WebLauncher : MonoBehaviour
 {
+    public event System.Action AlLanzar;
+    public event System.Action AlSoltar;
 
     public bool telaranaDesbloqueada = true;
     public SpiderWeb telarana;
@@ -273,6 +275,7 @@ public class WebLauncher : MonoBehaviour
             puedeDisparar = false;
             enganchado = true;
             telarana.DispararAnimacion(puntoDeAnclaje, posicionActual, ConectarFisicas);
+            AlLanzar?.Invoke();
         }
     }
 
@@ -305,6 +308,7 @@ public class WebLauncher : MonoBehaviour
             distanceJoint.enabled = false;
         }
         puedeDisparar = true;
+        AlSoltar?.Invoke();
     }
 
     private void OnDrawGizmosSelected()
