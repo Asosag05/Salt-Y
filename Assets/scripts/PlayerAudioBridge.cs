@@ -5,22 +5,47 @@ using UnityEngine.Audio;
 public class PlayerAudioBridge : MonoBehaviour
 {
     [SerializeField] private movimiento jugadorMovimiento;
+    [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private DistanceJoint2D distanceJoint;
     [SerializeField] private AudioMixerGroup grupoMovimiento;
+    [SerializeField] private AudioMixerGroup grupoHabilidades;
 
+    //Salto
     [SerializeField] private AudioClip[] clipsSalto;
     [SerializeField, Range(0f, 1f)] private float volumenSalto = 0.75f;
     [SerializeField] private Vector2 rangoPitchSalto = new Vector2(0.95f, 1.05f);
 
+    //Aterrizaje
     [SerializeField] private AudioClip clipAterrizaje;
     [SerializeField] private float velocidadCaidaMaxima = 20f;
-    [SerializeField] private float umbralMinimoImpacto= 2.0f;
+    [SerializeField] private float umbralMinimoImpacto= 1.0f;
     [SerializeField] private AnimationCurve curvaVolumenAterrizaje= AnimationCurve.EaseInOut(0f, 0.28f, 1f, 1f);
     [SerializeField] private Vector2 rangoPitchAterrizajeSuave =new Vector2(1.02f, 1.12f);
     [SerializeField] private Vector2 rangoPitchAterrizajeFuerte = new Vector2(0.84f, 0.94f);
     [SerializeField] private float cooldownAterrizaje = 0.08f;
 
+    //Pasos
+    [SerializeField] private AudioClip[] clipsPasos;
+    [SerializeField, Range(0f, 1f)] private float volumenPasos = 0.32f;
+    [SerializeField] private Vector2 rangoPitchPasos = new Vector2(0.92f, 1.15f);
+    [SerializeField] private float velocidadMinimaPasos = 0.6f;
+    [SerializeField] private float velocidadMaximaPasos = 7f;
+    [SerializeField] private float intervaloPasoLento = 0.24f;
+    [SerializeField] private float intervaloPasoRapido = 0.10f;
+
+    //Dash y recarga de dash
+    [SerializeField] private AudioClip clipDash;
+    [SerializeField, Range(0f, 1f)] private float volumenDash = 0.8f;
+    [SerializeField] private Vector2 rangoPitchDash = new Vector2(0.95f, 1.08f);
+    [SerializeField] private AudioClip clipRecargaAirDash;
+    [SerializeField, Range(0f, 1f)] private float volumenRecargaAirDash = 0.45f;
+    [SerializeField] private bool soloSonarRecargaPorTelarana = true;
+
+
     private SfxPlayer sfxPlayer;
     private float tiempoUltimoAterrizaje = -10f;
+    private float temporizadorPasos = 0.05f;
+    private bool estaEnDash;
 
     private void Awake()
     {
@@ -28,6 +53,14 @@ public class PlayerAudioBridge : MonoBehaviour
         if(jugadorMovimiento == null)
         {
             jugadorMovimiento = GetComponentInParent<movimiento>();
+        }
+        if (rb == null)
+        {
+            rb = GetComponentInParent<Rigidbody2D>();
+        }
+        if (distanceJoint == null)
+        {
+            distanceJoint = GetComponentInParent<DistanceJoint2D>();
         }
     }
 
@@ -37,6 +70,9 @@ public class PlayerAudioBridge : MonoBehaviour
         {
             jugadorMovimiento.AlSaltar += ManejarSalto;
             jugadorMovimiento.AlAterrizar += ManejarAterrizaje;
+            jugadorMovimiento.AlIniciarDash += ManejarIniciarDash;
+            jugadorMovimiento.AlTerminarDash += ManejarTerminarDash;
+            jugadorMovimiento.AlRecargarAirDash += ManejarRecargaAirDash;
         }
     }
 
@@ -46,9 +82,42 @@ public class PlayerAudioBridge : MonoBehaviour
         {
             jugadorMovimiento.AlSaltar -= ManejarSalto;
             jugadorMovimiento.AlAterrizar -= ManejarAterrizaje;
+            jugadorMovimiento.AlIniciarDash -= ManejarIniciarDash;
+            jugadorMovimiento.AlTerminarDash -= ManejarTerminarDash;
+            jugadorMovimiento.AlRecargarAirDash -= ManejarRecargaAirDash;
+            estaEnDash = false;
         }
     }
 
+    private void Update()
+    {
+        ActualizarPasos();
+    }
+
+    private void ActualizarPasos()
+    {
+        if (clipsPasos == null || clipsPasos.Length == 0) return;
+        if (jugadorMovimiento == null || rb == null) return;
+
+        bool enBalanceo = distanceJoint != null && distanceJoint.enabled;
+        float velocidadHorizontal = Mathf.Abs(rb.linearVelocity.x);
+        bool caminando = jugadorMovimiento.IsGrounded() && !estaEnDash && !enBalanceo && velocidadHorizontal > velocidadMinimaPasos;
+
+        if (!caminando)
+        {
+            temporizadorPasos = Mathf.Min(temporizadorPasos, 0.05f);
+            return;
+        }
+
+        temporizadorPasos -= Time.deltaTime;
+        if(temporizadorPasos <= 0f)
+        {
+            float t = Mathf.InverseLerp(velocidadMinimaPasos, velocidadMaximaPasos, velocidadHorizontal);
+            temporizadorPasos = Mathf.Lerp(intervaloPasoLento, intervaloPasoRapido, t);
+            float volumenFinal= volumenPasos * Mathf.Lerp(0.7f, 1f, t);
+            sfxPlayer.ReproducirAleatorio(clipsPasos, volumenFinal, rangoPitchPasos.x, rangoPitchPasos.y, grupoMovimiento);
+        }
+    }
     private void ManejarSalto(){
         sfxPlayer.ReproducirAleatorio(clipsSalto, volumenSalto, rangoPitchSalto.x, rangoPitchSalto.y, grupoMovimiento);
     }
@@ -65,5 +134,25 @@ public class PlayerAudioBridge : MonoBehaviour
         float pitch = Mathf.Lerp(Random.Range(rangoPitchAterrizajeSuave.x, rangoPitchAterrizajeSuave.y),
             Random.Range(rangoPitchAterrizajeFuerte.x, rangoPitchAterrizajeFuerte.y),intensidad);
         sfxPlayer.Reproducir(clipAterrizaje, volumen, pitch, grupoMovimiento);
-    } 
+    }
+
+    private void ManejarIniciarDash()
+    {
+        estaEnDash = true;
+        if(clipDash == null) return ;
+        float pitch= Random.Range(rangoPitchDash.x, rangoPitchDash.y);
+        sfxPlayer.Reproducir(clipDash, volumenDash, pitch, grupoHabilidades);
+    }
+
+    private void ManejarTerminarDash()
+    {
+        estaEnDash = false;
+    }
+
+    private void ManejarRecargaAirDash(bool porBalanceo)
+    {
+        if(soloSonarRecargaPorTelarana && !porBalanceo) return;
+        if(clipRecargaAirDash == null) return;
+        sfxPlayer.Reproducir(clipRecargaAirDash, volumenRecargaAirDash, 1f, grupoHabilidades);
+    }
 }

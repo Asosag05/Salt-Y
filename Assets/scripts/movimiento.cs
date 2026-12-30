@@ -49,6 +49,10 @@ public class movimiento : MonoBehaviour
     private bool estabaEnSuelo = true;
     private float velocidadVerticalPrevia;
 
+    public event Action AlIniciarDash;
+    public event Action AlTerminarDash;
+    public event Action<bool> AlRecargarAirDash;
+
     //Variables para los tests
     public float testHorizontalInput = 0f;
     public bool testJumpInputDown = false;
@@ -76,7 +80,14 @@ public class movimiento : MonoBehaviour
 
         if (grounded || isSwinging)
         {
-            canAirDash = true;
+           if (!canAirDash)
+            {
+                canAirDash = true;
+                bool porBalanceo = isSwinging && !grounded;
+                if(AlRecargarAirDash != null){
+                    AlRecargarAirDash.Invoke(porBalanceo);
+                }
+            }
         }
 
         if (isSwinging && isDashing)
@@ -256,6 +267,9 @@ public class movimiento : MonoBehaviour
 
         rb.gravityScale = 0f;
         rb.linearVelocity = new Vector2(dashDirection * dashSpeed, 0f);
+        if(AlIniciarDash != null){
+            AlIniciarDash.Invoke();
+        }
     }
 
     private void TerminarDash()
@@ -265,6 +279,9 @@ public class movimiento : MonoBehaviour
         //Para que no conserver la inercia al terminar el dash
         float clampedX = Mathf.Clamp(rb.linearVelocity.x, -maxSpeed, maxSpeed);
         rb.linearVelocity = new Vector2(clampedX, rb.linearVelocity.y);
+        if(AlTerminarDash != null){
+            AlTerminarDash.Invoke();
+        }
     }
 
     public bool IsGrounded()

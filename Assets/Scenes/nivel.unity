@@ -402,11 +402,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GameAssemblyDefinition::PlayerAudioBridge
   jugadorMovimiento: {fileID: 1405878973}
+  rb: {fileID: 1405878974}
+  distanceJoint: {fileID: 1405878980}
   grupoMovimiento: {fileID: -2706373378526130163, guid: 1d92be88a6f601e45831bf88f2009933, type: 2}
-  clipsSalto: []
+  grupoHabilidades: {fileID: 9017008453376360491, guid: 1d92be88a6f601e45831bf88f2009933, type: 2}
+  clipsSalto:
+  - {fileID: 8300000, guid: aa828e0d98ce6404f8f2d1188cb39321, type: 3}
   volumenSalto: 0.75
   rangoPitchSalto: {x: 0.95, y: 1.05}
-  clipAterrizaje: {fileID: 0}
+  clipAterrizaje: {fileID: 8300000, guid: a5fadecd9d9b07640bd2f21a92a4b385, type: 3}
   velocidadCaidaMaxima: 20
   umbralMinimoImpacto: 2
   curvaVolumenAterrizaje:
@@ -436,6 +440,20 @@ MonoBehaviour:
   rangoPitchAterrizajeSuave: {x: 1.02, y: 1.12}
   rangoPitchAterrizajeFuerte: {x: 0.84, y: 0.94}
   cooldownAterrizaje: 0.08
+  clipsPasos:
+  - {fileID: 8300000, guid: a889321e095b6934f81ece240ab7b463, type: 3}
+  volumenPasos: 0.32
+  rangoPitchPasos: {x: 0.92, y: 1.15}
+  velocidadMinimaPasos: 0.6
+  velocidadMaximaPasos: 7
+  intervaloPasoLento: 0.24
+  intervaloPasoRapido: 0.1
+  clipDash: {fileID: 8300000, guid: 4186a6d41722d3446a7645ed388edb24, type: 3}
+  volumenDash: 1
+  rangoPitchDash: {x: 0.95, y: 1.08}
+  clipRecargaAirDash: {fileID: 0}
+  volumenRecargaAirDash: 0.45
+  soloSonarRecargaPorTelarana: 1
 --- !u!114 &272698686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96279,7 +96297,7 @@ Transform:
   m_GameObject: {fileID: 1405878972}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -124.92, y: 2.03, z: 0}
+  m_LocalPosition: {x: -126.7, y: 2.5, z: 0}
   m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
   m_ConstrainProportionsScale: 0
   m_Children:
