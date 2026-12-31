@@ -15,7 +15,6 @@ public class AnimacionArana : MonoBehaviour
     private string actual;
     private float bloqueo;      // tiempo restante de una animacion que no se interrumpe
     private bool lanzando;      // la telarana va de camino
-    private bool vertical;      // salto sin direccion
     private bool soltando;      // cayendo despues de soltarla
 
     void Awake()
@@ -61,8 +60,7 @@ public class AnimacionArana : MonoBehaviour
         {
             if (soltando) return;   // se queda en el ultimo frame de Soltar
             string fase = v.y > umbralCima ? "Subida" : v.y < -umbralCima ? "Caida" : "Cima";
-            vertical = Mathf.Abs(v.x) <= velocidadMinimaCaminar;
-            Poner(vertical ? fase + "Vertical" : fase);
+            Poner(fase + "Vertical");
         }
         else
         {
@@ -96,7 +94,7 @@ public class AnimacionArana : MonoBehaviour
     void Aterrizar(float impacto)
     {
         if (soltando) Accion("Aterrizar");
-        else if (impacto > impactoMinimo) Accion(vertical ? "AterrizarSaltoVertical" : "AterrizarSalto");
+        else if (impacto > impactoMinimo) Accion("AterrizarSaltoVertical");
         soltando = false;
     }
 
