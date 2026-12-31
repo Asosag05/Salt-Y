@@ -61,7 +61,7 @@ public class movimiento : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        col = GetComponent<Collider2D>();
+        col = GetComponent<CapsuleCollider2D>();
         distanceJoint = GetComponent<DistanceJoint2D>();
         originalGravity = rb.gravityScale;
     }
