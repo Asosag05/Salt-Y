@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class WebLauncher : MonoBehaviour
 {
@@ -42,6 +43,14 @@ public class WebLauncher : MonoBehaviour
     [SerializeField] private float tiempoGraciaCorte = 0.15f;
     private float contadorObstruccion = 0f;
     
+    private bool enAvisoCorte =false;
+    public event Action AlConectarFisicas;
+    public event Action<float> AlCambiarLongitudCuerda;
+    public event Action AlIniciarAvisoCorte;
+    public event Action AlSoltarNormal;
+    public event Action AlRomperPorObstaculo;
+
+
     // Variables para los tests
     public bool testMode = false;
     public Vector2 testMousePosition = new Vector2(0,0);
@@ -82,14 +91,24 @@ public class WebLauncher : MonoBehaviour
                 hayObstaculo = hitObstaculo.collider != null;
             }
 
-            if (hayObstaculo){
+            if (hayObstaculo)
+            {
+                if (!enAvisoCorte)
+                {
+                    enAvisoCorte = true;
+                    if(AlIniciarAvisoCorte != null){
+                        AlIniciarAvisoCorte.Invoke();
+                    }
+                }
                 contadorObstruccion += Time.deltaTime;
-                if (contadorObstruccion >= tiempoGraciaCorte){
-                    SoltarEnganche();
-                    contadorObstruccion = 0f;
+                if (contadorObstruccion >= tiempoGraciaCorte)
+                {
+                    SoltarEnganche(true); // true = rota por obstáculo
                 }
             }
-            else{
+            else
+            {
+                enAvisoCorte = false;
                 contadorObstruccion = 0f;
                 GestionarLongitudCuerda();
             }
@@ -97,8 +116,8 @@ public class WebLauncher : MonoBehaviour
         if (Input.GetMouseButtonDown(0)){
             IntentarEnganche();
         }
-        else if (Input.GetMouseButtonUp(0)){
-            SoltarEnganche();
+        else if (Input.GetMouseButtonUp(0) && enganchado){
+            SoltarEnganche(false);
         }
 
         ActualizarIndicador();
@@ -107,6 +126,7 @@ public class WebLauncher : MonoBehaviour
     private void GestionarLongitudCuerda()
     {
         bool cuerdaModificada = false;
+        float direccion = 0f;
 
         if (testClimbUpInput || Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
         {
@@ -115,6 +135,7 @@ public class WebLauncher : MonoBehaviour
             {
                 distanceJoint.distance = nuevaDistancia;
                 cuerdaModificada = true;
+                direccion = 1f;
             }
         }
         else if (testClimbDownInput || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
@@ -123,12 +144,20 @@ public class WebLauncher : MonoBehaviour
             {
                 distanceJoint.distance = Mathf.Min(longitudMaximaCuerda, distanceJoint.distance + velocidadRecoger * Time.deltaTime);
                 cuerdaModificada = true;
+                direccion = -1f;
             }
         }
 
-        if (cuerdaModificada && telarana != null)
+        if (cuerdaModificada)
         {
-            telarana.SincronizarLongitudVisual(distanceJoint.distance);
+            if (telarana != null)
+            {
+                telarana.SincronizarLongitudVisual(distanceJoint.distance);
+            }
+            if (AlCambiarLongitudCuerda != null)
+            {
+                AlCambiarLongitudCuerda.Invoke(direccion);
+            }
         }
     }
 
@@ -274,8 +303,13 @@ public class WebLauncher : MonoBehaviour
             puntoDeAnclaje = punto;
             puedeDisparar = false;
             enganchado = true;
-            telarana.DispararAnimacion(puntoDeAnclaje, posicionActual, ConectarFisicas);
-            AlLanzar?.Invoke();
+            if (telarana != null)
+            {
+                telarana.DispararAnimacion(puntoDeAnclaje, posicionActual, ConectarFisicas);
+            }
+            if(AlLanzar != null){
+                AlLanzar.Invoke();
+            }
         }
     }
 
@@ -297,18 +331,45 @@ public class WebLauncher : MonoBehaviour
 
             distanceJoint.maxDistanceOnly = true;
         }
+        if(AlConectarFisicas != null){
+            AlConectarFisicas.Invoke();
+        }
     }
 
-    private void SoltarEnganche()
+    private void SoltarEnganche(bool porObstaculo = false)
     {
+        if(!enganchado){
+            return;
+        }
         enganchado = false;
+        enAvisoCorte = false;
         contadorObstruccion = 0f;
-        telarana.Cortar();
+        if(telarana!=null)
+        {
+            telarana.Cortar();
+        }        
         if (distanceJoint != null){
             distanceJoint.enabled = false;
         }
         puedeDisparar = true;
-        AlSoltar?.Invoke();
+        if (porObstaculo)
+        {
+            if(AlRomperPorObstaculo != null)
+            {
+                AlRomperPorObstaculo.Invoke();
+            }
+        }
+        else
+        {
+            if(AlSoltarNormal != null)
+            {
+                AlSoltarNormal.Invoke();
+            }
+        }
+
+        if(AlSoltar != null){
+            AlSoltar.Invoke();
+        }
     }
 
     private void OnDrawGizmosSelected()

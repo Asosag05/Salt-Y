@@ -5,6 +5,7 @@ using UnityEngine.Audio;
 public class PlayerAudioBridge : MonoBehaviour
 {
     [SerializeField] private movimiento jugadorMovimiento;
+    [SerializeField] private WebLauncher webLauncher;
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private DistanceJoint2D distanceJoint;
     [SerializeField] private AudioMixerGroup grupoMovimiento;
@@ -41,11 +42,29 @@ public class PlayerAudioBridge : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float volumenRecargaAirDash = 0.45f;
     [SerializeField] private bool soloSonarRecargaPorTelarana = true;
 
+    //Telarana
+    [SerializeField] private AudioClip clipDisparoWeb;
+    [SerializeField, Range(0f, 1f)] private float volumenDisparoWeb = 0.65f;
+    [SerializeField] private Vector2 rangoPitchDisparoWeb = new Vector2(0.95f, 1.08f);
+    [SerializeField] private AudioClip clipConectarWeb;
+    [SerializeField, Range(0f, 1f)] private float volumenConectarWeb = 0.8f;
+    [SerializeField] private Vector2 rangoPitchConectarWeb = new Vector2(0.92f, 1.06f);
+    [SerializeField] private AudioClip clipEnrollarWeb;
+    [SerializeField, Range(0f, 1f)] private float volumenEnrollarWeb = 0.35f;
+    [SerializeField] private float intervaloSonidoEnrollar = 0.12f;
+    [SerializeField] private AudioClip clipAvisoCorteWeb;
+    [SerializeField, Range(0f, 1f)] private float volumenAvisoCorteWeb = 0.5f;
+    [SerializeField] private AudioClip clipSoltarWebNormal;
+    [SerializeField, Range(0f, 1f)] private float volumenSoltarWebNormal = 0.5f;
+    [SerializeField] private AudioClip clipRomperWebObstaculo;
+    [SerializeField, Range(0f, 1f)] private float volumenRomperWebObstaculo = 0.9f;
 
     private SfxPlayer sfxPlayer;
     private float tiempoUltimoAterrizaje = -10f;
     private float temporizadorPasos = 0.05f;
     private bool estaEnDash;
+    private float ultimoSonidoEnrollar = -10f;
+    private float ultimoAvisoCorte = -10f;
 
     private void Awake()
     {
@@ -62,6 +81,10 @@ public class PlayerAudioBridge : MonoBehaviour
         {
             distanceJoint = GetComponentInParent<DistanceJoint2D>();
         }
+        if (webLauncher == null)
+        {
+            webLauncher = GetComponentInParent<WebLauncher>();
+        }
     }
 
     private void OnEnable()
@@ -73,6 +96,15 @@ public class PlayerAudioBridge : MonoBehaviour
             jugadorMovimiento.AlIniciarDash += ManejarIniciarDash;
             jugadorMovimiento.AlTerminarDash += ManejarTerminarDash;
             jugadorMovimiento.AlRecargarAirDash += ManejarRecargaAirDash;
+        }
+        if(webLauncher != null)
+        {
+            webLauncher.AlLanzar += ManejarDisparoWeb;
+            webLauncher.AlConectarFisicas += ManejarConectarWeb;
+            webLauncher.AlCambiarLongitudCuerda += ManejarEnrolladoWeb;
+            webLauncher.AlIniciarAvisoCorte += ManejarAvisoCorteWeb;
+            webLauncher.AlSoltarNormal += ManejarSoltarWebNormal;
+            webLauncher.AlRomperPorObstaculo += ManejarRomperWebObstaculo;
         }
     }
 
@@ -87,6 +119,16 @@ public class PlayerAudioBridge : MonoBehaviour
             jugadorMovimiento.AlRecargarAirDash -= ManejarRecargaAirDash;
             estaEnDash = false;
         }
+        if(webLauncher != null)
+        {
+            webLauncher.AlLanzar -= ManejarDisparoWeb;
+            webLauncher.AlConectarFisicas -= ManejarConectarWeb;
+            webLauncher.AlCambiarLongitudCuerda -= ManejarEnrolladoWeb;
+            webLauncher.AlIniciarAvisoCorte -= ManejarAvisoCorteWeb;
+            webLauncher.AlSoltarNormal -= ManejarSoltarWebNormal;
+            webLauncher.AlRomperPorObstaculo -= ManejarRomperWebObstaculo;
+        }
+        estaEnDash = false;
     }
 
     private void Update()
@@ -154,5 +196,50 @@ public class PlayerAudioBridge : MonoBehaviour
         if(soloSonarRecargaPorTelarana && !porBalanceo) return;
         if(clipRecargaAirDash == null) return;
         sfxPlayer.Reproducir(clipRecargaAirDash, volumenRecargaAirDash, 1f, grupoHabilidades);
+    }
+
+    private void ManejarDisparoWeb()
+    {
+        if(clipDisparoWeb == null) return;
+        float pitch = Random.Range(rangoPitchDisparoWeb.x, rangoPitchDisparoWeb.y);
+        sfxPlayer.Reproducir(clipDisparoWeb, volumenDisparoWeb, pitch, grupoHabilidades);
+    }
+
+    private void ManejarConectarWeb()
+    {
+        if(clipConectarWeb == null) return;
+        float pitch = Random.Range(rangoPitchConectarWeb.x, rangoPitchConectarWeb.y);
+        sfxPlayer.Reproducir(clipConectarWeb, volumenConectarWeb, pitch, grupoHabilidades);
+    }
+
+    private void ManejarEnrolladoWeb(float direccion)
+    {
+        if(clipEnrollarWeb == null) return;
+        if(Time.unscaledTime - ultimoSonidoEnrollar < intervaloSonidoEnrollar) return;
+        ultimoSonidoEnrollar = Time.unscaledTime;
+        float pitch = direccion > 0f ? 1.08f : 0.92f;
+        sfxPlayer.Reproducir(clipEnrollarWeb, volumenEnrollarWeb, pitch, grupoHabilidades);
+    }
+
+    private void ManejarAvisoCorteWeb()
+    {
+        if(clipAvisoCorteWeb == null) return;
+        if(Time.unscaledTime - ultimoAvisoCorte < 0.2f) return;
+        ultimoAvisoCorte = Time.unscaledTime;
+        sfxPlayer.Reproducir(clipAvisoCorteWeb, volumenAvisoCorteWeb, 1f, grupoHabilidades);
+    }
+
+    private void ManejarSoltarWebNormal()
+    {
+        if(clipSoltarWebNormal == null) return;
+        float pitch = Random.Range(0.95f, 1.05f);
+        sfxPlayer.Reproducir(clipSoltarWebNormal, volumenSoltarWebNormal, pitch, grupoHabilidades);
+    }
+
+    private void ManejarRomperWebObstaculo()
+    {
+        if(clipRomperWebObstaculo == null) return;
+        float pitch = Random.Range(0.95f, 1.05f);
+        sfxPlayer.Reproducir(clipRomperWebObstaculo, volumenRomperWebObstaculo, pitch, grupoHabilidades);
     }
 }
