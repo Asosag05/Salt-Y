@@ -34,7 +34,7 @@ public class movimiento : MonoBehaviour
     private float jumpBufferCounter;
     private DistanceJoint2D distanceJoint;
     private Rigidbody2D rb;
-    private BoxCollider2D col;
+    private Collider2D col;
     private float direction;
 
     private bool isDashing;
@@ -61,7 +61,7 @@ public class movimiento : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        col = GetComponent<BoxCollider2D>();
+        col = GetComponent<Collider2D>();
         distanceJoint = GetComponent<DistanceJoint2D>();
         originalGravity = rb.gravityScale;
     }
