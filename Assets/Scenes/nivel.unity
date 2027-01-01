@@ -338,7 +338,7 @@ SpriteRenderer:
   m_Size: {x: 10.24, y: 10.24}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!4 &241239849
@@ -383,7 +383,7 @@ Transform:
   m_GameObject: {fileID: 272698683}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -455,20 +455,13 @@ MonoBehaviour:
   clipRecargaAirDash: {fileID: 0}
   volumenRecargaAirDash: 0.45
   soloSonarRecargaPorTelarana: 1
-  clipDisparoWeb: {fileID: 0}
-  volumenDisparoWeb: 0.65
+  clipDisparoWeb: {fileID: 8300000, guid: 17db265ebd6928246855b366fa246948, type: 3}
+  volumenDisparoWeb: 0.1
   rangoPitchDisparoWeb: {x: 0.95, y: 1.08}
-  clipConectarWeb: {fileID: 0}
-  volumenConectarWeb: 0.8
-  rangoPitchConectarWeb: {x: 0.92, y: 1.06}
-  clipEnrollarWeb: {fileID: 0}
-  volumenEnrollarWeb: 0.35
+  clipEnrollarWeb: {fileID: 8300000, guid: c15be7d6e6b5ff449a18f6e1d082399f, type: 3}
+  volumenEnrollarWeb: 0.516
   intervaloSonidoEnrollar: 0.12
-  clipAvisoCorteWeb: {fileID: 0}
-  volumenAvisoCorteWeb: 0.5
-  clipSoltarWebNormal: {fileID: 0}
-  volumenSoltarWebNormal: 0.5
-  clipRomperWebObstaculo: {fileID: 0}
+  clipRomperWebObstaculo: {fileID: 8300000, guid: 2821b65862049a54ebc46d4474d988c8, type: 3}
   volumenRomperWebObstaculo: 0.9
 --- !u!114 &272698686
 MonoBehaviour:
@@ -96207,7 +96200,7 @@ MonoBehaviour:
   maxFallSpeed: 20
   swingForce: 8
   maxSwingSpeed: 20
-  dashUnlocked: 0
+  dashUnlocked: 1
   dashSpeed: 18
   dashDuration: 0.3
   dashCooldown: 0.8
@@ -96360,7 +96353,7 @@ Transform:
   m_GameObject: {fileID: 1405878972}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -90.27, y: 21.01, z: 0}
+  m_LocalPosition: {x: -40.8, y: 34.8, z: 0}
   m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -96379,7 +96372,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b44229addc8f5d4988c55205e675d3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WebLauncher
-  telaranaDesbloqueada: 0
+  telaranaDesbloqueada: 1
   telarana: {fileID: 1022451842}
   distanciaMax: 8
   capasEnganchables:
@@ -96401,7 +96394,7 @@ MonoBehaviour:
   radioMira: 0.25
   sortingOrder: 50
   margenCorteObstaculo: 0.35
-  tiempoGraciaCorte: 0.15
+  tiempoGraciaCorte: 0.1
   testMode: 0
   testMousePosition: {x: 0, y: 0}
   testClimbUpInput: 0

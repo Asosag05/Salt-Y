@@ -46,16 +46,9 @@ public class PlayerAudioBridge : MonoBehaviour
     [SerializeField] private AudioClip clipDisparoWeb;
     [SerializeField, Range(0f, 1f)] private float volumenDisparoWeb = 0.65f;
     [SerializeField] private Vector2 rangoPitchDisparoWeb = new Vector2(0.95f, 1.08f);
-    [SerializeField] private AudioClip clipConectarWeb;
-    [SerializeField, Range(0f, 1f)] private float volumenConectarWeb = 0.8f;
-    [SerializeField] private Vector2 rangoPitchConectarWeb = new Vector2(0.92f, 1.06f);
     [SerializeField] private AudioClip clipEnrollarWeb;
     [SerializeField, Range(0f, 1f)] private float volumenEnrollarWeb = 0.35f;
     [SerializeField] private float intervaloSonidoEnrollar = 0.12f;
-    [SerializeField] private AudioClip clipAvisoCorteWeb;
-    [SerializeField, Range(0f, 1f)] private float volumenAvisoCorteWeb = 0.5f;
-    [SerializeField] private AudioClip clipSoltarWebNormal;
-    [SerializeField, Range(0f, 1f)] private float volumenSoltarWebNormal = 0.5f;
     [SerializeField] private AudioClip clipRomperWebObstaculo;
     [SerializeField, Range(0f, 1f)] private float volumenRomperWebObstaculo = 0.9f;
 
@@ -64,7 +57,6 @@ public class PlayerAudioBridge : MonoBehaviour
     private float temporizadorPasos = 0.05f;
     private bool estaEnDash;
     private float ultimoSonidoEnrollar = -10f;
-    private float ultimoAvisoCorte = -10f;
 
     private void Awake()
     {
@@ -100,10 +92,7 @@ public class PlayerAudioBridge : MonoBehaviour
         if(webLauncher != null)
         {
             webLauncher.AlLanzar += ManejarDisparoWeb;
-            webLauncher.AlConectarFisicas += ManejarConectarWeb;
             webLauncher.AlCambiarLongitudCuerda += ManejarEnrolladoWeb;
-            webLauncher.AlIniciarAvisoCorte += ManejarAvisoCorteWeb;
-            webLauncher.AlSoltarNormal += ManejarSoltarWebNormal;
             webLauncher.AlRomperPorObstaculo += ManejarRomperWebObstaculo;
         }
     }
@@ -122,10 +111,7 @@ public class PlayerAudioBridge : MonoBehaviour
         if(webLauncher != null)
         {
             webLauncher.AlLanzar -= ManejarDisparoWeb;
-            webLauncher.AlConectarFisicas -= ManejarConectarWeb;
             webLauncher.AlCambiarLongitudCuerda -= ManejarEnrolladoWeb;
-            webLauncher.AlIniciarAvisoCorte -= ManejarAvisoCorteWeb;
-            webLauncher.AlSoltarNormal -= ManejarSoltarWebNormal;
             webLauncher.AlRomperPorObstaculo -= ManejarRomperWebObstaculo;
         }
         estaEnDash = false;
@@ -205,13 +191,6 @@ public class PlayerAudioBridge : MonoBehaviour
         sfxPlayer.Reproducir(clipDisparoWeb, volumenDisparoWeb, pitch, grupoHabilidades);
     }
 
-    private void ManejarConectarWeb()
-    {
-        if(clipConectarWeb == null) return;
-        float pitch = Random.Range(rangoPitchConectarWeb.x, rangoPitchConectarWeb.y);
-        sfxPlayer.Reproducir(clipConectarWeb, volumenConectarWeb, pitch, grupoHabilidades);
-    }
-
     private void ManejarEnrolladoWeb(float direccion)
     {
         if(clipEnrollarWeb == null) return;
@@ -219,21 +198,6 @@ public class PlayerAudioBridge : MonoBehaviour
         ultimoSonidoEnrollar = Time.unscaledTime;
         float pitch = direccion > 0f ? 1.08f : 0.92f;
         sfxPlayer.Reproducir(clipEnrollarWeb, volumenEnrollarWeb, pitch, grupoHabilidades);
-    }
-
-    private void ManejarAvisoCorteWeb()
-    {
-        if(clipAvisoCorteWeb == null) return;
-        if(Time.unscaledTime - ultimoAvisoCorte < 0.2f) return;
-        ultimoAvisoCorte = Time.unscaledTime;
-        sfxPlayer.Reproducir(clipAvisoCorteWeb, volumenAvisoCorteWeb, 1f, grupoHabilidades);
-    }
-
-    private void ManejarSoltarWebNormal()
-    {
-        if(clipSoltarWebNormal == null) return;
-        float pitch = Random.Range(0.95f, 1.05f);
-        sfxPlayer.Reproducir(clipSoltarWebNormal, volumenSoltarWebNormal, pitch, grupoHabilidades);
     }
 
     private void ManejarRomperWebObstaculo()

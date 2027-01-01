@@ -42,12 +42,7 @@ public class WebLauncher : MonoBehaviour
     [SerializeField] private float margenCorteObstaculo = 0.35f;
     [SerializeField] private float tiempoGraciaCorte = 0.15f;
     private float contadorObstruccion = 0f;
-    
-    private bool enAvisoCorte =false;
-    public event Action AlConectarFisicas;
     public event Action<float> AlCambiarLongitudCuerda;
-    public event Action AlIniciarAvisoCorte;
-    public event Action AlSoltarNormal;
     public event Action AlRomperPorObstaculo;
 
 
@@ -93,22 +88,14 @@ public class WebLauncher : MonoBehaviour
 
             if (hayObstaculo)
             {
-                if (!enAvisoCorte)
-                {
-                    enAvisoCorte = true;
-                    if(AlIniciarAvisoCorte != null){
-                        AlIniciarAvisoCorte.Invoke();
-                    }
-                }
                 contadorObstruccion += Time.deltaTime;
                 if (contadorObstruccion >= tiempoGraciaCorte)
                 {
-                    SoltarEnganche(true); // true = rota por obstáculo
+                    SoltarEnganche(true);
                 }
             }
             else
             {
-                enAvisoCorte = false;
                 contadorObstruccion = 0f;
                 GestionarLongitudCuerda();
             }
@@ -331,9 +318,6 @@ public class WebLauncher : MonoBehaviour
 
             distanceJoint.maxDistanceOnly = true;
         }
-        if(AlConectarFisicas != null){
-            AlConectarFisicas.Invoke();
-        }
     }
 
     private void SoltarEnganche(bool porObstaculo = false)
@@ -342,7 +326,6 @@ public class WebLauncher : MonoBehaviour
             return;
         }
         enganchado = false;
-        enAvisoCorte = false;
         contadorObstruccion = 0f;
         if(telarana!=null)
         {
@@ -352,21 +335,10 @@ public class WebLauncher : MonoBehaviour
             distanceJoint.enabled = false;
         }
         puedeDisparar = true;
-        if (porObstaculo)
+        if (porObstaculo && AlRomperPorObstaculo != null)
         {
-            if(AlRomperPorObstaculo != null)
-            {
-                AlRomperPorObstaculo.Invoke();
-            }
+        AlRomperPorObstaculo.Invoke();
         }
-        else
-        {
-            if(AlSoltarNormal != null)
-            {
-                AlSoltarNormal.Invoke();
-            }
-        }
-
         if(AlSoltar != null){
             AlSoltar.Invoke();
         }
