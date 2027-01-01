@@ -15,6 +15,7 @@ public class AnimacionArana : MonoBehaviour
     private string actual;
     private float bloqueo;      // tiempo restante de una animacion que no se interrumpe
     private bool lanzando;      // la telarana va de camino
+    private bool enDash;
     private bool soltando;      // cayendo despues de soltarla
 
     void Awake()
@@ -29,6 +30,8 @@ public class AnimacionArana : MonoBehaviour
     void OnEnable()
     {
         mov.AlAterrizar += Aterrizar;
+        mov.AlIniciarDash += IniciarDash;
+        mov.AlTerminarDash += TerminarDash;
         lanzador.AlLanzar += Lanzar;
         lanzador.AlSoltar += Soltar;
     }
@@ -36,6 +39,8 @@ public class AnimacionArana : MonoBehaviour
     void OnDisable()
     {
         mov.AlAterrizar -= Aterrizar;
+        mov.AlIniciarDash -= IniciarDash;
+        mov.AlTerminarDash -= TerminarDash;
         lanzador.AlLanzar -= Lanzar;
         lanzador.AlSoltar -= Soltar;
     }
@@ -47,7 +52,7 @@ public class AnimacionArana : MonoBehaviour
         Vector2 v = rb.linearVelocity;
 
         if (joint.enabled) lanzando = false;
-        if (bloqueo > 0f || lanzando) return;
+        if (enDash || bloqueo > 0f || lanzando) return;
 
         if (joint.enabled && !enSuelo)
         {
@@ -70,9 +75,23 @@ public class AnimacionArana : MonoBehaviour
         }
     }
 
+    void IniciarDash()
+    {
+        enDash = true;
+        bloqueo = 0f;
+        soltando = false;
+        Poner(rb.linearVelocity.x > 0f ? "DashDer" : "DashIzq");
+    }
+
+    void TerminarDash()
+    {
+        enDash = false;
+    }
+
     void Lanzar()
     {
         lanzando = true;
+        enDash = false;
         soltando = false;
         Accion("Lanzar");
     }
@@ -93,8 +112,8 @@ public class AnimacionArana : MonoBehaviour
 
     void Aterrizar(float impacto)
     {
-        if (soltando) Accion("Aterrizar");
-        else if (impacto > impactoMinimo) Accion("AterrizarSaltoVertical");
+        if (enDash) return;
+        if (soltando || impacto > impactoMinimo) Accion("AterrizarSaltoVertical");
         soltando = false;
     }
 

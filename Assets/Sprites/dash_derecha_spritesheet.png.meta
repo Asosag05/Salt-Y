@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6fc6893e27be48c42a212cea5be7943b
+guid: eb1310e23351c7441b4a9b5eb509366d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7123769764483942782
-    second: desplazamiento_izquierda_spritesheet_0
+      213: -7696946052342494957
+    second: dash_derecha_spritesheet_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,7 +102,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: desplazamiento_izquierda_spritesheet_0
+      name: dash_derecha_spritesheet_0
       rect:
         serializedVersion: 2
         x: 0
@@ -117,14 +117,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 286344e7429432d90800000000000000
-      internalID: -7123769764483942782
+      spriteID: 319c7c67854fe2590800000000000000
+      internalID: -7696946052342494957
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: desplazamiento_izquierda_spritesheet_1
+      name: dash_derecha_spritesheet_1
       rect:
         serializedVersion: 2
         x: 64
@@ -139,14 +139,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6af50d9d77de8904484b5526e79a6eaf
-      internalID: -605536589
+      spriteID: 33992d7891a1246429119623b8d6bb8e
+      internalID: 1698997343
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: desplazamiento_izquierda_spritesheet_2
+      name: dash_derecha_spritesheet_2
       rect:
         serializedVersion: 2
         x: 128
@@ -161,14 +161,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 06635592bb4ae5f4ea11f91c3147b4f0
-      internalID: -1054338962
+      spriteID: 90bd4d04c52402d49ac37495b17a79ab
+      internalID: -1317837673
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: desplazamiento_izquierda_spritesheet_3
+      name: dash_derecha_spritesheet_3
       rect:
         serializedVersion: 2
         x: 192
@@ -183,96 +183,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6cda2077a28816c40bd1e02f29dbc7bb
-      internalID: 1046664326
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: desplazamiento_izquierda_spritesheet_4
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 22451a2dd5027884bac34d1cfbad3358
-      internalID: 2010350575
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: desplazamiento_izquierda_spritesheet_5
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b4dc2e384c3f20b458db62cdfd4945b6
-      internalID: -1261286563
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: desplazamiento_izquierda_spritesheet_6
-      rect:
-        serializedVersion: 2
-        x: 384
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 51c043f82be477243b463d4d45580d4e
-      internalID: -86078672
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: desplazamiento_izquierda_spritesheet_7
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1ca0fe6d01c3b89429f52c8b3ba44917
-      internalID: 1654249884
+      spriteID: 7c9509dfff824c149a4f65d8ef2fae40
+      internalID: 842544103
       vertices: []
       indices: 
       edges: []
@@ -281,7 +193,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 10f531e5eac43cf42bf7d5757e8da59c
+    spriteID: 62ea0e5d0565a544b8abd9a61a166da3
     internalID: 0
     vertices: []
     indices: 
@@ -293,14 +205,10 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      desplazamiento_izquierda_spritesheet_0: -7123769764483942782
-      desplazamiento_izquierda_spritesheet_1: -605536589
-      desplazamiento_izquierda_spritesheet_2: -1054338962
-      desplazamiento_izquierda_spritesheet_3: 1046664326
-      desplazamiento_izquierda_spritesheet_4: 2010350575
-      desplazamiento_izquierda_spritesheet_5: -1261286563
-      desplazamiento_izquierda_spritesheet_6: -86078672
-      desplazamiento_izquierda_spritesheet_7: 1654249884
+      dash_derecha_spritesheet_0: -7696946052342494957
+      dash_derecha_spritesheet_1: 1698997343
+      dash_derecha_spritesheet_2: -1317837673
+      dash_derecha_spritesheet_3: 842544103
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
