@@ -75,15 +75,16 @@ public class SpiderWeb : MonoBehaviour
     public void DispararAnimacion (Vector2 anclaje, Vector2 posicionArana, Action callback)
     {
         puntoDeAnclaje = anclaje;
-        posicionPunta = posicionArana;
+        Vector2 origen = playerTransform != null ? (Vector2)playerTransform.position : posicionArana;
+        posicionPunta = origen;
         alConectar = callback;
 
         estaDisparando = true;
         estaDesplegada = false;
 
         lineRenderer.positionCount = 2;
-        lineRenderer.SetPosition(0, posicionArana);
-        lineRenderer.SetPosition(1, posicionArana);
+        lineRenderer.SetPosition(0, origen);
+        lineRenderer.SetPosition(1, origen);
     }
 
     public void Desplegar(Vector2 anclaje, Vector2 posicionArana)
@@ -196,6 +197,12 @@ public class SpiderWeb : MonoBehaviour
     public void SincronizarLongitudVisual(float distanciaActual)
     {
         if (!estaDesplegada || nodes.Count < 2 || playerTransform == null) return;
+
+        // El hilo sale del trasero, que esta por encima del centro donde actua el joint
+        if (playerTransform.parent != null)
+        {
+            distanciaActual -= playerTransform.position.y - playerTransform.parent.position.y;
+        }
 
         int nodosObjetivo = Mathf.CeilToInt(distanciaActual / nodeDistance);
         nodosObjetivo = Mathf.Max(3, nodosObjetivo);
